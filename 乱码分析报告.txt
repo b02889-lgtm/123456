@@ -1,0 +1,65 @@
+乱码命令分析报告
+================
+
+一、出现乱码的命令
+----------------
+1. node mcp_client_demo.js
+2. run_mcp_servers.bat
+
+二、乱码示例
+----------
+命令1输出乱码:
+MCP鍛戒护琛岃皟鐢琛岃皟鐢岃皟鐢ㄦ紨绀岃皟鐢ㄦ紨绀�...
+鍙\ue21c敤鐨凪CP鏈嶅姟鍣�...
+
+命令2输出乱码:
+MCP鏈嶅姟鍛戒护琛岃皟鐢岃皟鐢岃皟鐢岃皟鐢ㄦ紨绀� (Windows鎵瑰\ue629鐞�)...
+
+三、乱码原因
+----------
+根本原因: 编码不匹配
+
+1. Windows控制台默认编码: GBK (代码页936)
+   验证命令: chcp
+   输出: 活动代码页: 936
+
+2. 脚本输出编码: UTF-8
+   - Node.js脚本默认使用UTF-8
+   - Python脚本使用UTF-8编码声明(# -*- coding: utf-8 -*-)
+
+3. 编码冲突: UTF-8编码的中文字符在GBK控制台中显示为乱码
+
+四、解决方案
+----------
+方法1: 在批处理文件中设置UTF-8编码
+--------------------------------
+@echo off
+chcp 65001 > nul  # 设置为UTF-8编码
+...其他命令...
+
+方法2: 在Python脚本中设置编码
+--------------------------
+import sys
+import os
+if sys.platform == "win32":
+    os.system('chcp 65001 > nul')
+
+方法3: 使用正确的编码参数
+---------------------
+在subprocess.run()中使用:
+encoding='utf-8', errors='replace'
+
+五、预防措施
+----------
+1. 所有脚本文件使用UTF-8编码保存
+2. 在Windows批处理文件开头添加: chcp 65001 > nul
+3. 在Python脚本中添加编码声明: # -*- coding: utf-8 -*-
+4. 在Node.js中确保控制台输出使用正确编码
+
+六、相关文件
+----------
+1. mcp_client_demo.js - Node.js演示脚本
+2. run_mcp_servers.bat - Windows批处理文件
+3. mcp_demo_fixed.py - 修复编码问题的Python脚本
+
+创建时间: 2025-12-16
