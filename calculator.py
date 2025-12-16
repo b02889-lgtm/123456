@@ -1,17 +1,8 @@
-# 简单的加法计算器
-def add(a, b):
-    """
-    计算两个数字的和
-    
-    参数:
-        a: 第一个数字
-        b: 第二个数字
-    
-    返回:
-        两个数字的和
-    """
+# 计算器程序
+def calculate_sum(a, b):
+    """计算两个数的和"""
     return a + b
 
-# 计算 1+1
-result = add(1, 1)
-pr(f"1 + 1 = {result}")
+# 计算 2198292 + 18291
+result = calculate_sum(2198292, 18291)
+print(f"2198292 + 18291 = {result}")
