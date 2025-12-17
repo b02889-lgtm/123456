@@ -27,3 +27,4 @@ if __name__ == "__main__":
     print(f"斐波那契数列第10项: {fibonacci(10)}")
     print(f"5的阶乘: {factorial(5)}")
     print(f"17是质数吗? {prime_check(17)}")
+    print(f"17是质数吗? {prime_check(17)}")
