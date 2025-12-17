@@ -1,0 +1,19 @@
+feat: 增强计算器功能并添加项目文档
+
+主要变更：
+- ✨ calculator.py: 添加幂运算(power)和取模(modulo)函数，完善计算器功能
+- 📝 新增AI提交功能故障排除指南.md，详细说明PyCharm AI提交功能的使用和问题解决
+- 🔧 添加初始化Git仓库.bat自动化脚本，简化项目初始化流程
+- 🐛 修复excel_parser.py中的拼写错误(ensure_ascii)和重复代码
+- 📄 添加测试文件test_changes.txt和empty_test_file.txt用于功能验证
+
+技术细节：
+- calculator.py新增power()和modulo()函数，支持更多数学运算
+- 新增完整的函数文档字符串和异常处理
+- 修复JSON序列化参数拼写错误
+- 移除excel_parser.py中重复的main函数调用
+
+影响范围：
+- 计算器功能增强，提供更丰富的数学运算能力
+- 改善项目文档和工具链，降低新开发者上手难度
+- 修复潜在的代码错误，提升代码质量
